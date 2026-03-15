@@ -1,0 +1,13 @@
+
+# .npmignore
+src/
+.vscode/
+.vscode-test/
+node_modules/
+.gitignore
+.vscodeignore
+webpack.config.js
+tsconfig.json
+eslint.config.mjs
+*.log
+*.tsbuildinfo

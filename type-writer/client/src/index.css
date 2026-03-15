@@ -1,0 +1,48 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-background text-textMain font-sans antialiased overflow-x-hidden transition-colors duration-300;
+  }
+  
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-background;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-surfaceLight rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-border;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-surface/60 backdrop-blur-lg border border-white/5 shadow-xl;
+  }
+  
+  .glass-button {
+    @apply bg-surfaceLight/80 hover:bg-white/10 backdrop-blur-md border border-white/5 transition-all duration-200 shadow-lg active:scale-95;
+  }
+
+  .neon-glow {
+    box-shadow: 0 0 15px theme('colors.primaryGlow');
+  }
+  
+  .text-shadow-glow {
+    text-shadow: 0 0 10px theme('colors.primaryGlow');
+  }
+}
+
+/* Typing text selection override */
+.typing-area::selection {
+  background: transparent;
+}

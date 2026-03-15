@@ -1,0 +1,75 @@
+{
+  "name": "github-repo-creator-easy",
+  "displayName": "GitHub Repo Creator",
+  "description": "Create GitHub repositories directly from VS Code with one click. Supports README, visibility, and secure token-based authentication.",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "github",
+    "repository",
+    "create",
+    "cli",
+    "automation"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Shridhar2622/github-repo-creator"
+  },
+  "bugs": {
+    "url": "https://github.com/Shridhar2622/github-repo-creator/issues"
+  },
+  "homepage": "https://github.com/Shridhar2622/github-repo-creator#readme",
+  "files": [
+    "dist",
+    "package.json",
+    "README.md"
+  ],
+  "main": "./dist/extension.js",
+  "bin": {
+    "github-repo-creator-easy": "./dist/cli.js",
+    "create-repo": "./dist/cli.js"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "repoCreator.createRepo",
+        "title": "Create GitHub Repository"
+      }
+    ]
+  },
+  "scripts": {
+    "start": "node ./dist/cli.js",
+    "vscode:prepublish": "npm run package",
+    "compile": "webpack",
+    "watch": "webpack --watch",
+    "package": "webpack --mode production --devtool hidden-source-map",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "npm run compile-tests && npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "@types/vscode": "^1.90.0",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2",
+    "eslint": "^9.39.2",
+    "ts-loader": "^9.5.4",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.52.0",
+    "webpack": "^5.104.1",
+    "webpack-cli": "^6.0.1"
+  },
+  "dependencies": {
+    "@types/keytar": "^4.4.0",
+    "axios": "^1.13.2",
+    "keytar": "^7.9.0"
+  }
+}
